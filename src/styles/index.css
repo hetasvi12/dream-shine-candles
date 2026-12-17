@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-body text-charcoal antialiased;
+  }
+  ::selection {
+    @apply bg-caramel/30 text-espresso;
+  }
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.3em] text-caramel;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-brown px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:bg-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel/70 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-caramel {
+    @apply inline-flex items-center justify-center gap-2 bg-caramel px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-caramel-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel/70 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-brown/40 px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-brown transition-all duration-300 hover:border-brown hover:bg-brown hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel/70 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 border border-ivory/50 px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:border-ivory hover:bg-ivory hover:text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory/60 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 bg-espresso px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:bg-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-small {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel/70;
+  }
+
+  .input {
+    @apply w-full border border-brown/25 bg-white/80 px-4 py-3 text-sm text-charcoal placeholder-brown/40 transition focus:border-caramel focus:outline-none focus:ring-1 focus:ring-caramel/50;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-brown;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 border px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel/70;
+  }
+
+  .card-frame {
+    @apply border border-brown/10 bg-white/70;
+  }
+}
