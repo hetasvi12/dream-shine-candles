@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Instagram, Menu, ShoppingBag, X } from "lucide-react";
@@ -22,7 +22,12 @@ export default function Navbar() {
   const { business } = useConfig();
   const location = useLocation();
   const navigate = useNavigate();
-  const menuRef = useClickOutside(() => setMenuOpen(false), menuOpen);
+  const toggleRef = useRef(null);
+  // Ignore taps on the menu/X button itself: it does its own toggling, and closing here
+  // first would make that same tap open the menu again.
+  const menuRef = useClickOutside((e) => {
+    if (!toggleRef.current?.contains(e.target)) setMenuOpen(false);
+  }, menuOpen);
 
   const scrollToSection = (sectionId) => (e) => {
     e.preventDefault();
@@ -160,6 +165,7 @@ export default function Navbar() {
           </Link>
 
           <button
+            ref={toggleRef}
             className={`flex h-9 w-9 items-center justify-center rounded-full border transition lg:hidden ${transparent
               ? "border-brown/25 text-brown"
               : "border-brown/20 text-brown"

@@ -186,11 +186,11 @@ function MarqueeStrip() {
   const words = ["Handcrafted", "Customised", "Gift Hampers", "Weddings", "Festivals", "Birthdays"];
   return (
     <div className="border-b border-brown/10 bg-cream" aria-hidden="true">
-      <div className="container-x flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-4 text-[11px] font-medium uppercase tracking-[0.28em] text-brown/70">
+      <div className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-4 sm:gap-x-8 text-[11px] font-medium uppercase tracking-[0.28em] text-brown/70">
         {words.map((w, i) => (
           <span key={w} className="inline-flex items-center gap-8">
             {w}
-            {i < words.length - 1 && <span className="text-gold">•</span>}
+            {i < words.length - 1 && <span className="hidden text-gold sm:inline">•</span>}
           </span>
         ))}
       </div>
@@ -205,7 +205,7 @@ function BrandIntro({ intro }) {
   // scroll-mt-20 leaves room for the fixed navbar when the "Our Story" button scrolls here.
   return (
     <section id="our-story" className="scroll-mt-20 overflow-hidden py-20 lg:py-28">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+      <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
         {/* ——— Text ——— */}
         <Reveal className="order-2 lg:order-1">
           <p className="eyebrow">Our Story</p>
@@ -288,7 +288,7 @@ function CategoriesSection({ categories }) {
           {/* The row triggers the motion; the round photos then pop up one by one, left → right */}
           <motion.div
             ref={rowRef}
-            className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 py-4 [scrollbar-width:none] sm:gap-5 lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
+            className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto scroll-smooth px-4 py-4 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:scroll-px-0 lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
@@ -345,7 +345,7 @@ function CategoriesSection({ categories }) {
 */
 function ProductRail({ products }) {
   return (
-    <div className="-mx-5 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+    <div className="-mx-4 mt-9 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
       {products.map((p, i) => (
         // Same size as the category cards: ≈1½ per screen on phones, 4 per row on laptop.
         // No <Reveal> wrapper: the card animates itself (photo reveals bottom → top).
@@ -607,7 +607,7 @@ function ContactSection({ business }) {
 
   return (
     <section id="contact-us" className="scroll-mt-20 bg-cream/70 py-20 lg:py-28">
-      <div className="container-x grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div className="container-x grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         {/* ——— Left: heading + contact rows ——— */}
         <div>
           <p className="eyebrow">Get in Touch</p>
@@ -626,7 +626,7 @@ function ContactSection({ business }) {
                   </span>
                   <span className="min-w-0 flex-1 text-left">
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-brown/60">{r.label}</span>
-                    <span className="mt-0.5 block truncate text-[15px] text-espresso">{r.value}</span>
+                    <span className="mt-0.5 block break-words text-[15px] text-espresso">{r.value}</span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-brown/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-caramel-dark" />
                 </>

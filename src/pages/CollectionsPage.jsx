@@ -96,7 +96,7 @@ export default function CollectionsPage() {
       <div className="sticky top-[72px] z-30 border-b border-brown/10 bg-white/95 backdrop-blur-md">
         <div className="container-x py-3.5">
           {/* Row 1: categories — one line, swipe sideways on small screens */}
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden">
             <FilterChip active={activeCat === "all"} onClick={() => setParam("cat", null)}>
               All
             </FilterChip>
