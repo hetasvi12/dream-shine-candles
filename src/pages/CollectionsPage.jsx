@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, Sparkles, Flame } from "lucide-react";
+import { ChevronRight, Flame, Search, Sparkles, X } from "lucide-react";
 import { useConfig } from "../context/useConfig";
 import { usePageMeta } from "../hooks/usePageMeta";
-import PageBanner from "../components/PageBanner";
 import ProductCard from "../components/ProductCard";
 import EmptyState, { EmptyStateAction } from "../components/EmptyState";
 
@@ -53,24 +52,51 @@ export default function CollectionsPage() {
 
   const activeCategory = categories.find((c) => c.id === activeCat);
 
+  const pageTitle = activeCategory ? activeCategory.name : "Candle Collections";
+  const pageText = activeCategory
+    ? activeCategory.description
+    : "Every candle is handcrafted in small batches. Find the design you love, then place your enquiry on WhatsApp or Instagram — we confirm all details personally.";
+  const hasFilters = activeCat !== "all" || activeFilter !== "all" || query.trim() !== "";
+
+  const clearAll = () => {
+    setQuery("");
+    setParams(new URLSearchParams(), { replace: true });
+  };
+
   return (
     <>
-      <PageBanner
-        eyebrow="The Catalogue"
-        title={activeCategory ? activeCategory.name : "Candle Collections"}
-        description={
-          activeCategory
-            ? activeCategory.description
-            : "Every candle is handcrafted in small batches. Find the design you love, then place your enquiry on WhatsApp or Instagram — we confirm all details personally."
-        }
-        image={activeCategory ? activeCategory.image : "/images/cat-scented.jpg"}
-      />
+      {/* ——— Light page header (sits below the fixed white navbar) ——— */}
+      <header className="mt-[72px] border-b border-brown/10 bg-cream/60">
+        <div className="container-x py-10 lg:py-12">
+          {/* breadcrumb */}
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-brown/60">
+            <Link to="/" className="transition hover:text-caramel-dark">Home</Link>
+            <ChevronRight className="h-3 w-3" />
+            {activeCategory ? (
+              <>
+                <button type="button" onClick={() => setParam("cat", null)} className="uppercase tracking-[0.16em] transition hover:text-caramel-dark">
+                  Collections
+                </button>
+                <ChevronRight className="h-3 w-3" />
+                <span className="text-espresso">{activeCategory.name}</span>
+              </>
+            ) : (
+              <span className="text-espresso">Collections</span>
+            )}
+          </nav>
 
-      {/* Filter bar */}
-      <div className="sticky top-[64px] z-30 border-b border-brown/10 bg-ivory/95 backdrop-blur-md sm:top-[68px]">
-        <div className="container-x flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* Category chips */}
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:px-0 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <h1 className="mt-4 font-display text-3xl leading-tight text-espresso sm:text-4xl lg:text-[2.75rem]">
+            {pageTitle}
+          </h1>
+          <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-brown/75 sm:text-[15px]">{pageText}</p>
+        </div>
+      </header>
+
+      {/* ——— Filter bar (sticks under the navbar while scrolling) ——— */}
+      <div className="sticky top-[72px] z-30 border-b border-brown/10 bg-white/95 backdrop-blur-md">
+        <div className="container-x py-3.5">
+          {/* Row 1: categories — one line, swipe sideways on small screens */}
+          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden">
             <FilterChip active={activeCat === "all"} onClick={() => setParam("cat", null)}>
               All
             </FilterChip>
@@ -81,38 +107,58 @@ export default function CollectionsPage() {
             ))}
           </div>
 
-          {/* Search + filters + sort */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brown/50" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search candles…"
-                aria-label="Search candles by name"
-                className="input !w-48 !py-2.5 pl-9 sm:!w-56"
-              />
-            </div>
-            <FilterChip active={activeFilter === "bestsellers"} onClick={() => setParam("filter", activeFilter === "bestsellers" ? null : "bestsellers")}>
-              <Flame className="h-3.5 w-3.5" /> Best Sellers
-            </FilterChip>
-            <FilterChip active={activeFilter === "new"} onClick={() => setParam("filter", activeFilter === "new" ? null : "new")}>
-              <Sparkles className="h-3.5 w-3.5" /> New Arrivals
-            </FilterChip>
+          {/* Row 2: count · quick filters · search */}
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <p className="text-[12px] text-brown/70" aria-live="polite">
+              <span className="font-semibold text-espresso">{filtered.length}</span>{" "}
+              {filtered.length === 1 ? "candle" : "candles"}
+            </p>
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={clearAll}
+                className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-caramel-dark underline-offset-4 hover:underline"
+              >
+                <X className="h-3 w-3" /> Clear
+              </button>
+            )}
 
+            <div className="ml-auto flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              <ToggleChip
+                active={activeFilter === "bestsellers"}
+                onClick={() => setParam("filter", activeFilter === "bestsellers" ? null : "bestsellers")}
+              >
+                <Flame className="h-3.5 w-3.5" /> Best Sellers
+              </ToggleChip>
+              <ToggleChip
+                active={activeFilter === "new"}
+                onClick={() => setParam("filter", activeFilter === "new" ? null : "new")}
+              >
+                <Sparkles className="h-3.5 w-3.5" /> New Arrivals
+              </ToggleChip>
+              <div className="relative flex-1 sm:flex-none">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brown/45" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search candles…"
+                  aria-label="Search candles by name"
+                  className="h-10 w-full rounded-full border border-brown/20 bg-ivory/70 pl-10 pr-4 text-[13px] text-espresso placeholder:text-brown/45 focus:border-caramel focus:outline-none sm:w-56"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Grid */}
-      <section className="py-14 lg:py-16">
+      {/* ——— Grid ——— */}
+      <section className="py-10 lg:py-12">
         <div className="container-x">
-
           {filtered.length > 0 ? (
-            <motion.div layout className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            <motion.div layout className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
               <AnimatePresence mode="popLayout">
-                {filtered.map((p) => (
+                {filtered.map((p, i) => (
                   <motion.div
                     key={p.id}
                     layout
@@ -121,7 +167,7 @@ export default function CollectionsPage() {
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <ProductCard product={p} />
+                    <ProductCard product={p} index={i % 4} />
                   </motion.div>
                 ))}
               </AnimatePresence>
@@ -133,7 +179,7 @@ export default function CollectionsPage() {
               action={
                 <>
                   <EmptyStateAction to="/collections">View All Candles</EmptyStateAction>
-                  <button onClick={() => { setQuery(""); setParam("cat", null); setParam("filter", null); }} className="btn-outline">
+                  <button onClick={clearAll} className="btn-outline">
                     Clear Filters
                   </button>
                 </>
@@ -146,14 +192,33 @@ export default function CollectionsPage() {
   );
 }
 
+/* Category pill — one line, rounded */
 function FilterChip({ active, onClick, children }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`chip shrink-0 ${active
-          ? "border-brown bg-brown text-ivory"
-          : "border-brown/25 bg-white/70 text-brown hover:border-brown"
+      className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition ${active
+          ? "border-espresso bg-espresso text-ivory"
+          : "border-brown/20 bg-white text-brown hover:border-brown/60 hover:text-espresso"
+        }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+/* Best Sellers / New Arrivals on–off toggle */
+function ToggleChip({ active, onClick, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[11px] font-medium uppercase tracking-[0.14em] transition ${active
+          ? "border-caramel bg-caramel text-white"
+          : "border-brown/20 bg-white text-brown hover:border-caramel hover:text-caramel-dark"
         }`}
     >
       {children}

@@ -18,11 +18,15 @@ export const defaultProducts = [
       "Our handcrafted wax sachets are designed to bring a gentle fragrance to wardrobes, cupboards, drawers and personal spaces. Beautifully finished with decorative details and elegant colours, they are perfect for everyday home fragrance, return gifts and luxury gift hampers. Simply hang or place them in your favourite space without lighting. These wax sachets are flame-free fragrance products and are not intended to be burned.",
     images: ["/images/waxschet2.jpg", "/images/waxschet1.jpg"],
     fragrances: ["Rose", "Lavender", "Jasmine", "Vanilla", "Sandalwood"],
-    // sizes: ["Single", "Set of 2", "Set of 4"],
+    sizes: ["Single", "Set of 2"],
+    sizePrices: {
+      Single: 149,
+      "Set of 2": 279,
+    },
     bestSeller: true,
     isNew: false,
     personalizable: false,
-    price: 199,
+    price: 149,
     visible: true,
   },
 
@@ -36,11 +40,15 @@ export const defaultProducts = [
       "Inspired by nature, our Coconut Shell Candle combines rustic charm with elegant craftsmanship. Its natural appearance and delightful fragrance create a warm and inviting atmosphere. Perfect for home decor, relaxing evenings, housewarming gifts and thoughtful gifting.",
     images: ["/images/coconut1.jpg", "/images/coconut.jpg"],
     fragrances: ["Coconut", "Vanilla", "Jasmine",],
-    // sizes: ["Small", "Medium", "Large"],
+    sizes: ["Single", "Set of 2"],
+    sizePrices: {
+      Single: 119,
+      "Set of 2": 199,
+    },
     bestSeller: false,
     // isNew: true,
     personalizable: false,
-    price: 199,
+    price: 119,
     visible: true,
   },
   {
@@ -61,7 +69,7 @@ export const defaultProducts = [
     bestSeller: false,
     isNew: false,
     personalizable: false,
-    price: 199,
+    price: 99,
     visible: true,
   },
   // ——— Flower Candles ———
@@ -77,14 +85,14 @@ export const defaultProducts = [
     fragrances: ["Rose", "Jasmine", "Vanilla", "Lavender"],
     sizes: ["Set of 4", "Set of 6", "Set of 12"],
     sizePrices: {
-      "Set of 4": 199,
-      "Set of 6": 279,
-      "Set of 12": 499,
+      "Set of 4": 99,
+      "Set of 6": 129,
+      "Set of 12": 24,
     },
     bestSeller: false,
     isNew: false,
     personalizable: false,
-    price: 199,
+    price: 99,
     visible: true,
   },
 
@@ -99,13 +107,13 @@ export const defaultProducts = [
     fragrances: ["Rose", "Jasmine"],
     sizes: ["Set of 4", "Set of 6"],
     sizePrices: {
-      "Set of 4": 199,
-      "Set of 6": 279,
+      "Set of 4": 249,
+      "Set of 6": 329,
     },
     bestSeller: false,
     isNew: false,
     personalizable: false,
-    price: 199,
+    price: 249,
     visible: true,
   },
   {
@@ -183,17 +191,17 @@ export const defaultProducts = [
     description:
       "Inspired by your favourite cup of coffee, our handcrafted Coffee Latte Candle combines beautiful coffee-inspired layers with comforting aromas. Perfect for coffee lovers, cosy evenings, home decor and thoughtful gifting. A decorative wax candle that looks delicious but is not edible.",
     images: ["/images/coffe.jpg"],
-    fragrances: ["Coffee", "Vanilla", "Mocha"],
-    sizes: ["Set of 2", "Set of 4"],
+    fragrances: ["Coffee", "Mocha"],
+    sizes: ["Single", "Set of 2"],
     sizePrices: {
-      "Set of 2": 199,
-      "Set of 4": 349,
+      "Single": 299,
+      "Set of 2": 449,
     },
 
     bestSeller: false,
     isNew: true,
     personalizable: false,
-    price: 199,
+    price: 299,
     visible: true,
   },
   {
@@ -209,7 +217,7 @@ export const defaultProducts = [
     bestSeller: false,
     isNew: true,
     personalizable: false,
-    price: 199,
+    price: 249,
     visible: true,
   },
 
@@ -223,10 +231,10 @@ export const defaultProducts = [
       "Celebrate love and togetherness with our beautifully handcrafted Heart Jar Candle. Featuring charming heart-shaped wax details, this elegant candle is perfect for anniversaries, birthdays, weddings, Valentine's gifts and meaningful surprises for your loved ones.",
     images: ["/images/heartjar1.jpg", "/images/heartjar2.jpg"],
     fragrances: ["Rose", "Vanilla", "Jasmine", "Lavender"],
-    sizes: ["Set of 2", "Set of 4"],
+    sizes: ["Single", "Set of 2"],
     sizePrices: {
-      "Set of 2": 199,
-      "Set of 4": 349,
+      "single": 199,
+      "Set of 2": 349,
     },
 
     bestSeller: false,
@@ -249,14 +257,14 @@ export const defaultProducts = [
     // sizes: ["Small", "Medium", "Large"],
     sizes: ["Set of 2", "Set of 4"],
     sizePrices: {
-      "Set of 2": 199,
-      "Set of 4": 349,
+      "Set of 2": 249,
+      "Set of 4": 399,
     },
 
     bestSeller: false,
     isNew: false,
     personalizable: false,
-    price: 199,
+    price: 249,
     visible: true,
   },
 
@@ -271,11 +279,15 @@ export const defaultProducts = [
     description:
       "Small in size but full of charm, our Mini Rose Jar Candle features a beautifully crafted wax rose that adds a romantic and elegant touch. Perfect for wedding favours, return gifts, bridal showers, anniversaries and luxury gift hampers.",
     images: ["/images/jarrose.jpg"],
-    sizes: ["Set of 2"],
+    sizes: ["Set of 2", "Set of 4"],
+    sizePrices: {
+      "Set of 2": 249,
+      "Set of 4": 399,
+    },
     bestSeller: false,
     // isNew: true,
     personalizable: false,
-    price: 199,
+    price: 249,
     visible: true,
   },
 
@@ -290,9 +302,15 @@ export const defaultProducts = [
     images: ["/images/daisyjar.jpg"],
     fragrances: ["Jasmine", "Vanilla", "Lavender", "Rose"],
     bestSeller: false,
+    sizes: ["Single", "Set of 2"],
+    sizePrices: {
+      "single": 179,
+      "Set of 2": 329,
+    },
+
     // isNew: true,
     personalizable: false,
-    price: 199,
+    price: 179,
     visible: true,
   },
 
@@ -309,15 +327,11 @@ export const defaultProducts = [
       "A classic pair for wedding ceremonies — clean ivory pillars that style perfectly with flowers, drapes and glass hurricanes.",
     images: ["/images/wedding.jpg", "/images/wedding2.jpg"],
     fragrances: ["Vanilla", "Lavender", "Jasmine"],
-    sizes: ["Set of 2", "Set of 4"],
-    sizePrices: {
-      "Set of 2": 199,
-      "Set of 4": 349,
-    },
+
     bestSeller: false,
     isNew: false,
     // personalizable: true,
-    price: 199,
+    price: 399,
     visible: true,
   },
   {
@@ -329,11 +343,11 @@ export const defaultProducts = [
       "Crafted by hand, our bird candle is a beautiful keepsake for weddings, engagements and anniversaries. Its graceful form looks stunning on mantels, gift tables and celebration shelves.",
     images: ["/images/bird.jpg"],
     fragrances: ["Jasmine", "Rose", "Vanilla"],
-    sizes: ["Single"],
+    sizes: ["Set of 2"],
     bestSeller: false,
     isNew: false,
     personalizable: false,
-    price: 199,
+    price: 249,
     visible: true,
   },
   {
@@ -345,11 +359,10 @@ export const defaultProducts = [
       "The perfect gift for a bride-to-be — a hand-finished candle celebrating the countdown to the big day. Lovely for bridal showers, trousseau trays and wedding favour boxes.",
     images: ["/images/birdetobe.jpg"],
     fragrances: ["Rose", "Jasmine", "Vanilla"],
-    sizes: ["Single"],
     bestSeller: false,
     isNew: false,
     personalizable: true,
-    price: 199,
+    price: 349,
     visible: true,
   },
   {
@@ -363,13 +376,13 @@ export const defaultProducts = [
     fragrances: ["Rose", "Jasmine"],
     sizes: ["Single", "Set of 3"],
     sizePrices: {
-      Single: 199,
-      "Set of 3": 499,
+      Single: 249,
+      "Set of 2": 399,
     },
     bestSeller: false,
     isNew: false,
     personalizable: false,
-    price: 199,
+    price: 249,
     visible: true,
   },
   {
@@ -381,15 +394,11 @@ export const defaultProducts = [
       "Our teddy bear candle is an instant favourite for baby showers, kids' birthdays and return gifts. Soft, sweet and completely hand-finished — it looks as good on the shelf as it does on the gift table.",
     images: ["/images/teddy.jpg", "/images/teddy1.jpg"],
     fragrances: ["Vanilla"],
-    sizes: ["Small", "Medium"],
-    sizePrices: {
-      Small: 199,
-      Medium: 299,
-    },
+
     bestSeller: false,
     // isNew: true,
     personalizable: false,
-    price: 199,
+    price: 149,
     visible: true,
   },
   {
@@ -453,7 +462,7 @@ export const defaultProducts = [
 
     bestSeller: false,
     personalizable: true,
-    price: 199,
+    price: 249,
     visible: true,
   },
 
@@ -505,7 +514,7 @@ export const defaultProducts = [
     fragrances: ["Rose", "Jasmine", "Vanilla", "Lavender"],
     bestSeller: false,
     personalizable: true,
-    price: 149,
+    price: 199,
     visible: true,
   },
 
@@ -522,7 +531,7 @@ export const defaultProducts = [
     bestSeller: false,
     isNew: true,
     personalizable: false,
-    price: 199,
+    price: 299,
     visible: true,
   },
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Instagram, Menu, ShoppingBag, X } from "lucide-react";
-import Logo from "./Logo";
+import Logo from "./Logo"; // flame logo + "Dream Shine / Candles" (tapping it goes home and scrolls to top)
 import WhatsAppGlyph from "./WhatsAppGlyph";
 import { useCart } from "../context/useCart";
 import { useConfig } from "../context/useConfig";
@@ -11,7 +11,8 @@ import { useClickOutside } from "../hooks/useClickOutside";
 const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/collections", label: "Collections" },
-  { to: "/custom-candle", label: "Custom Candles" },
+  { to: "/collections?filter=bestsellers", label: "Best Sellers" },
+  // { to: "/custom-candle", label: "Custom Candles" },
 ];
 
 export default function Navbar() {
@@ -35,8 +36,9 @@ export default function Navbar() {
     }
   };
 
-  const isHome = location.pathname === "/";
-  const transparent = isHome && !scrolled;
+  // The bar is always solid white on every page (never see-through).
+  // `transparent` stays false so all text and icons use the dark style.
+  const transparent = false;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -45,7 +47,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setMenuOpen(false), [location.pathname]);
+  useEffect(() => setMenuOpen(false), [location.pathname, location.search]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -54,31 +56,41 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  const linkClass = ({ isActive }) =>
-    `relative text-[13px] font-medium uppercase tracking-[0.14em] transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-300 hover:after:w-full ${isActive ? "after:w-full" : ""
+  const isNavActive = (to) => {
+    const [path, search] = to.split("?");
+    if (location.pathname !== path) return false;
+    const currentFilter = new URLSearchParams(location.search).get("filter");
+    if (search) {
+      const targetFilter = new URLSearchParams(search).get("filter");
+      return currentFilter === targetFilter;
+    }
+    if (path === "/collections") return currentFilter !== "bestsellers";
+    return true;
+  };
+
+  const linkClass = (active) =>
+    `relative text-[13px] font-medium uppercase tracking-[0.14em] transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-300 hover:after:w-full ${active ? "after:w-full" : ""
     } ${transparent
-      ? isActive
-        ? "text-ivory"
-        : "text-ivory/75 hover:text-ivory"
-      : isActive
+      ? active
+        ? "text-espresso"
+        : "text-brown/80 hover:text-espresso"
+      : active
         ? "text-caramel-dark"
         : "text-brown/80 hover:text-espresso"
     }`;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${transparent
-        ? "bg-transparent py-3"
-        : "border-b border-brown/10 bg-ivory/95 py-2 shadow-soft backdrop-blur-md"
+      className={`fixed inset-x-0 top-0 z-50 border-b border-brown/10 bg-white py-2 transition-shadow duration-500 ${scrolled ? "shadow-soft" : ""
         }`}
     >
       <div className="container-x flex items-center justify-between gap-4 py-1.5">
-        <Logo tone={transparent ? "light" : "dark"} />
+        <Logo tone="dark" />
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((l) => (
-            <NavLink key={l.to} to={l.to} className={linkClass} end={l.to === "/"}>
+            <NavLink key={l.to} to={l.to} className={() => linkClass(isNavActive(l.to))} end={l.to === "/"}>
               {l.label}
             </NavLink>
           ))}
@@ -89,7 +101,7 @@ export default function Navbar() {
             <button
               key={sectionId}
               onClick={scrollToSection(sectionId)}
-              className={`relative text-[13px] font-medium uppercase tracking-[0.14em] transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-300 hover:after:w-full ${transparent ? "text-ivory/75 hover:text-ivory" : "text-brown/80 hover:text-espresso"}`}
+              className={`relative text-[13px] font-medium uppercase tracking-[0.14em] transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-300 hover:after:w-full text-brown/80 hover:text-espresso`}
             >
               {label}
             </button>
@@ -104,7 +116,7 @@ export default function Navbar() {
             rel="noopener noreferrer"
             aria-label="Dream Shine Candles on Instagram"
             className={`hidden h-9 w-9 items-center justify-center rounded-full border transition sm:flex ${transparent
-              ? "border-ivory/30 text-ivory hover:bg-ivory hover:text-espresso"
+              ? "border-brown/25 text-brown hover:border-brown hover:bg-brown hover:text-ivory"
               : "border-brown/20 text-brown hover:border-brown hover:bg-brown hover:text-ivory"
               }`}
           >
@@ -116,7 +128,7 @@ export default function Navbar() {
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
             className={`hidden h-9 w-9 items-center justify-center rounded-full border transition sm:flex ${transparent
-              ? "border-ivory/30 text-ivory hover:bg-ivory hover:text-espresso"
+              ? "border-brown/25 text-brown hover:border-brown hover:bg-brown hover:text-ivory"
               : "border-brown/20 text-brown hover:border-brown hover:bg-brown hover:text-ivory"
               }`}
           >
@@ -127,7 +139,7 @@ export default function Navbar() {
             to="/cart"
             aria-label={`Shopping cart, ${itemCount} item${itemCount === 1 ? "" : "s"}`}
             className={`relative flex h-9 w-9 items-center justify-center rounded-full border transition ${transparent
-              ? "border-ivory/30 text-ivory hover:bg-ivory hover:text-espresso"
+              ? "border-brown/25 text-brown hover:border-brown hover:bg-brown hover:text-ivory"
               : "border-brown/20 text-brown hover:border-brown hover:bg-brown hover:text-ivory"
               }`}
           >
@@ -149,7 +161,7 @@ export default function Navbar() {
 
           <button
             className={`flex h-9 w-9 items-center justify-center rounded-full border transition lg:hidden ${transparent
-              ? "border-ivory/30 text-ivory"
+              ? "border-brown/25 text-brown"
               : "border-brown/20 text-brown"
               }`}
             onClick={() => setMenuOpen((v) => !v)}
@@ -179,8 +191,8 @@ export default function Navbar() {
                   key={l.to}
                   to={l.to}
                   end={l.to === "/"}
-                  className={({ isActive }) =>
-                    `rounded-none px-2 py-3 font-display text-lg transition ${isActive ? "text-caramel-dark" : "text-espresso hover:text-caramel-dark"
+                  className={() =>
+                    `rounded-none px-2 py-3 font-display text-lg transition ${isNavActive(l.to) ? "text-caramel-dark" : "text-espresso hover:text-caramel-dark"
                     }`
                   }
                 >

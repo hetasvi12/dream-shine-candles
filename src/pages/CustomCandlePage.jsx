@@ -27,40 +27,39 @@ import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
 import WhatsAppGlyph from "../components/WhatsAppGlyph";
 
-/** ——— Option presets (editable sample data) ——— */
+/** ——— Option presets — matched to the products in src/data/products.js ———
+ *  If you add a new kind of candle or fragrance to products.js, add it here too. */
 const CANDLE_TYPES = [
-  "Pillar Candle",
-  "Jar Candle",
-  "Flower Candle",
-  "Sculpted Candle",
+  "Flower Candle",          // rose, peony, lotus, daisy, tealights
+  "Jar Candle",             // heart, daisy, mini rose, sand wax, coffee latte
+  "Scented Candle",
+  "Coconut Shell Candle",
+  "Pillar Candle",          // wedding pillars
+  "Sculpted Candle",        // swan, teddy, tulip, hand in hand, lady
+  "Bubble Candle",
+  "Urli Candle",
   "Diya Set",
-  // "Gift Hamper",
+  "Laddu Candle",
+  "Candle Bouquet",
+  "Scented Wax Sachet",
   "Not sure — suggest me",
 ];
+// Every fragrance used across your products
 const FRAGRANCES = [
-  "Vanilla",
   "Rose",
+  "Jasmine",
+  "Vanilla",
   "Lavender",
   "Sandalwood",
-  "Cinnamon Spice",
+  "Coconut",
   "Coffee",
-  "Jasmine",
-  "Caramel",
+  "Mocha",
+  "Lemon",
+  "Saffron",
+  "Cardamom",
   "Unscented",
   "Open to suggestions",
 ];
-const COLOUR_SWATCHES = [
-  { name: "Ivory", hex: "#F1E9DA" },
-  { name: "Blush Pink", hex: "#E8B4B8" },
-  { name: "Deep Pink", hex: "#C96A82" },
-  { name: "Beige", hex: "#E5D5C0" },
-  { name: "Caramel", hex: "#BC8B5E" },
-  { name: "Gold", hex: "#C0A25D" },
-  { name: "Espresso", hex: "#302117" },
-  { name: "Powder Blue", hex: "#B9C7D3" },
-  { name: "Sage", hex: "#B7C4B0" },
-];
-const SIZES = ["Mini", "Small", "Medium", "Large", "Gift Set"];
 const OCCASIONS = [
   "Birthday",
   "Wedding",
@@ -72,12 +71,27 @@ const OCCASIONS = [
   "Corporate Gifting",
   "Other",
 ];
+const COLOUR_SWATCHES = [
+  { name: "Ivory", hex: "#F1E9DA" },
+  { name: "White", hex: "#FFFFFF" },
+  { name: "Blush Pink", hex: "#E8B4B8" },
+  { name: "Deep Pink", hex: "#C96A82" },
+  { name: "Peach", hex: "#F3C2A6" },
+  { name: "Lavender", hex: "#C8B7D8" },
+  { name: "Beige", hex: "#E5D5C0" },
+  { name: "Caramel", hex: "#BC8B5E" },
+  { name: "Gold", hex: "#C0A25D" },
+  { name: "Red", hex: "#B83B48" },
+  { name: "Yellow", hex: "#F2D06B" },
+  { name: "Powder Blue", hex: "#B9C7D3" },
+  { name: "Sage", hex: "#B7C4B0" },
+  { name: "Espresso", hex: "#302117" },
+];
 
 const initial = {
   candleType: "",
   fragrance: "",
   colour: "",
-  size: "",
   occasion: "",
   message: "",
   requirements: "",
@@ -88,7 +102,7 @@ const initial = {
 export default function CustomCandlePage() {
   usePageMeta(
     "Custom Candles",
-    "Design a customised candle — choose type, fragrance, colour, size, occasion and your personal message. Dream Shine Candles crafts it by hand."
+    "Design a customised candle — choose the type, fragrance, colour, occasion and your personal message. Dream Shine Candles crafts it by hand."
   );
   const { dispatch } = useConfig();
   const { addItem } = useCart();
@@ -102,8 +116,6 @@ export default function CustomCandlePage() {
   const [referenceImage, setReferenceImage] = useState(null);
   const [imageName, setImageName] = useState("");
   const [imageNote, setImageNote] = useState(false);
-
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const validate = () => {
     const errs = {};
@@ -141,7 +153,6 @@ export default function CustomCandlePage() {
       image: referenceImage || "/images/cat-customized.jpg",
       fragrance: form.fragrance,
       colour: form.colour,
-      size: form.size,
       personalization: form.message,
       notes: [
         form.candleType && `Type: ${form.candleType}`,
@@ -260,45 +271,44 @@ export default function CustomCandlePage() {
               {/* 3. Colour */}
               <Step number={3} title="Select candle colour" hint="Optional">
                 <div className="flex flex-wrap gap-2.5">
-                  {COLOUR_SWATCHES.map((c) => (
-                    <button
-                      key={c.name}
-                      type="button"
-                      onClick={() => setForm((f) => ({ ...f, colour: c.name }))}
-                      aria-pressed={form.colour === c.name}
-                      className={`flex items-center gap-2 border px-3 py-2 text-xs transition ${form.colour === c.name
-                          ? "border-brown bg-brown text-ivory"
-                          : "border-brown/25 bg-white/70 text-brown hover:border-brown"
+                  {COLOUR_SWATCHES.map((c) => {
+                    const active = form.colour === c.name;
+                    return (
+                      <button
+                        key={c.name}
+                        type="button"
+                        onClick={() =>
+                          setForm((f) => ({ ...f, colour: active ? "" : c.name }))
+                        }
+                        aria-pressed={active}
+                        className={`flex items-center gap-2 border px-3 py-2 text-xs transition ${
+                          active
+                            ? "border-brown bg-brown text-ivory"
+                            : "border-brown/25 bg-white/70 text-brown hover:border-brown"
                         }`}
-                    >
-                      <span className="h-4 w-4 rounded-full border border-brown/30" style={{ backgroundColor: c.hex }} />
-                      {c.name}
-                    </button>
-                  ))}
+                      >
+                        <span
+                          className="h-4 w-4 rounded-full border border-brown/30"
+                          style={{ backgroundColor: c.hex }}
+                          aria-hidden="true"
+                        />
+                        {c.name}
+                      </button>
+                    );
+                  })}
                 </div>
                 <input
                   type="text"
                   value={form.colour}
-                  onChange={set("colour")}
+                  onChange={(e) => setForm((f) => ({ ...f, colour: e.target.value.slice(0, 60) }))}
                   className="input mt-3 !w-64"
                   placeholder="…or type a custom colour"
                   aria-label="Custom colour"
                 />
               </Step>
 
-              {/* 4. Size */}
-              <Step number={4} title="Select size" hint="Optional">
-                <div className="flex flex-wrap gap-2">
-                  {SIZES.map((s) => (
-                    <ChoiceChip key={s} active={form.size === s} onClick={() => setForm((f) => ({ ...f, size: s }))}>
-                      {s}
-                    </ChoiceChip>
-                  ))}
-                </div>
-              </Step>
-
-              {/* 5. Occasion */}
-              <Step number={5} title="Select occasion" error={errors.occasion}>
+              {/* 4. Occasion */}
+              <Step number={4} title="Select occasion" error={errors.occasion}>
                 <div className="flex flex-wrap gap-2">
                   {OCCASIONS.map((o) => (
                     <ChoiceChip key={o} active={form.occasion === o} onClick={() => setForm((f) => ({ ...f, occasion: o }))}>
@@ -308,8 +318,8 @@ export default function CustomCandlePage() {
                 </div>
               </Step>
 
-              {/* 6. Message */}
-              <Step number={6} title="Personalized message" hint="Optional but lovely" error={errors.message}>
+              {/* 5. Message */}
+              <Step number={5} title="Personalized message" hint="Optional but lovely" error={errors.message}>
                 <textarea
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value.slice(0, 120) }))}
@@ -321,21 +331,21 @@ export default function CustomCandlePage() {
                 <p className="mt-1.5 text-[11px] text-brown/60">{form.message.length}/120 characters</p>
               </Step>
 
-              {/* 7. Additional requirements */}
-              <Step number={7} title="Additional requirements" hint="Optional">
+              {/* 6. Additional requirements */}
+              <Step number={6} title="Additional requirements" hint="Optional">
                 <textarea
                   value={form.requirements}
                   onChange={(e) => setForm((f) => ({ ...f, requirements: e.target.value.slice(0, 300) }))}
                   rows={3}
                   className="input resize-none"
-                  placeholder="Delivery date, gift wrapping, ribbon colour, quantity discounts for return gifts…"
+                  placeholder="Delivery date, gift wrapping, ribbon colour, return-gift quantities…"
                   aria-label="Additional requirements"
                 />
               </Step>
 
-              {/* 8. Reference image */}
+              {/* 7. Reference image */}
               <Step
-                number={8}
+                number={7}
                 title="Upload a reference image"
                 hint="Optional — attach it in your chat too"
               >
@@ -386,8 +396,8 @@ export default function CustomCandlePage() {
                 )}
               </Step>
 
-              {/* 9. Quantity */}
-              <Step number={9} title="Quantity" error={errors.quantity}>
+              {/* 8. Quantity */}
+              <Step number={8} title="Quantity" error={errors.quantity}>
                 <div className="flex items-center gap-4">
                   <div className="flex items-center border border-brown/25 bg-white/70">
                     <button
@@ -452,7 +462,6 @@ export default function CustomCandlePage() {
                   <SummaryRow label="Candle type" value={form.candleType} />
                   <SummaryRow label="Fragrance" value={form.fragrance} />
                   <SummaryRow label="Colour" value={form.colour} />
-                  <SummaryRow label="Size" value={form.size} />
                   <SummaryRow label="Occasion" value={form.occasion} />
                   <SummaryRow label="Message" value={form.message} />
                   <SummaryRow label="Requirements" value={form.requirements} />
@@ -494,7 +503,7 @@ export default function CustomCandlePage() {
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-3">
             {[
-              ["Share your idea", "Fill the form or simply message us with your occasion, colours and words."],
+              ["Share your idea", "Fill the form or simply message us with your occasion, colours, fragrance and words."],
               ["We craft it", "We confirm the design details with you, then pour and finish your candle by hand."],
               ["You receive it", "Delivery and payment are arranged personally in your WhatsApp or Instagram chat."],
             ].map(([t, d], i) => (

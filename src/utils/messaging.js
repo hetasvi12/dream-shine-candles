@@ -67,7 +67,6 @@ export function buildCustomEnquiryMessage(c, hasImage) {
     `Candle type: ${c.candleType || "-"}`,
     `Fragrance: ${c.fragrance || "-"}`,
     `Colour: ${c.colour || "-"}`,
-    `Size: ${c.size || "-"}`,
     `Occasion: ${c.occasion || "-"}`,
     `Personalized message: ${c.message || "-"}`,
     `Quantity: ${c.quantity || 1}`,

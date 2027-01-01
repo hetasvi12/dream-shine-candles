@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { Instagram, ClipboardCopy, CircleAlert } from "lucide-react";
+import { Instagram, CircleAlert } from "lucide-react";
 import { useCart } from "../context/useCart";
 import { useUI } from "../context/useUI";
 import { useConfig } from "../context/useConfig";
-import { useMessaging, buildOrderMessage, copyToClipboard } from "../utils/messaging";
+import { useMessaging, buildOrderMessage } from "../utils/messaging";
 import { makeEnquiryRef } from "../utils/format";
 import WhatsAppGlyph from "./WhatsAppGlyph";
 
 /**
  * Place Order modal — the final enquiry step (cart page + drawer + Order Now).
- * Builds a structured order message, saves a local enquiry record, and hands
- * the customer over to WhatsApp or Instagram. No payment, no fake confirmation.
+ * Builds a structured order message, saves a local enquiry record, and opens
+ * WhatsApp or Instagram with the order ready to send. No payment, no fake confirmation.
  */
 export default function PlaceOrderModal({ open, onClose, items, clearOnComplete = false }) {
   const [contact, setContact] = useState({
@@ -19,10 +19,9 @@ export default function PlaceOrderModal({ open, onClose, items, clearOnComplete 
     deliveryCity: "",
     instructions: "",
   });
-  const [copied, setCopied] = useState(false);
   const { dispatch, business } = useConfig();
   const { clearCart } = useCart();
-  const { whatsappConfigured, orderOnWhatsApp, openInstagramDm } = useMessaging();
+  const { whatsappConfigured, orderOnWhatsApp } = useMessaging();
   const { showToast } = useUI();
 
   if (!open) return null;
@@ -56,7 +55,7 @@ export default function PlaceOrderModal({ open, onClose, items, clearOnComplete 
   const handleWhatsApp = () => {
     if (!whatsappConfigured) {
       window.alert(
-        `Our WhatsApp number isn't set up yet.\n${business.whatsappDisplayHint}\n\nPlease use "Place Order via Instagram" for now, or copy your order details and send them to us later.`
+        `Our WhatsApp number isn't set up yet.\n${business.whatsappDisplayHint}\n\nPlease use "Place Order via Instagram" for now.`
       );
       return;
     }
@@ -68,16 +67,20 @@ export default function PlaceOrderModal({ open, onClose, items, clearOnComplete 
     }
   };
 
-  const handleInstagram = async () => {
-    try {
-      await copyToClipboard(message);
-      setCopied(true);
-      showToast("Order details copied — paste them into the Instagram chat.");
-    } catch {
-      showToast("Could not copy automatically — please copy the order text manually.", "error");
-    }
+  /*
+    Instagram works like WhatsApp: one tap opens our Instagram chat with the order
+    filled in (sent in the link as ?text=…). No copying.
+    Note: Instagram doesn't officially support pre-filled text, so on some phones
+    the chat may open with an empty message box.
+  */
+  const handleInstagram = () => {
+    const username = (business.instagramUsername || "").replace(/^@/, "");
+    const dmUrl = username
+      ? `https://ig.me/m/${username}?text=${encodeURIComponent(message)}`
+      : business.instagramUrl;
+    window.open(dmUrl, "_blank", "noopener,noreferrer");
     saveEnquiry("instagram");
-    openInstagramDm();
+    showToast("Instagram opened with your order — just press send!");
     onClose();
   };
 
@@ -176,20 +179,9 @@ export default function PlaceOrderModal({ open, onClose, items, clearOnComplete 
               <Instagram className="h-4 w-4" /> Place Order via Instagram
             </button>
           </div>
-          <button
-            onClick={async () => {
-              try {
-                await copyToClipboard(message);
-                setCopied(true);
-                showToast("Order details copied to clipboard.");
-              } catch {
-                showToast("Copy failed — please select the text manually.", "error");
-              }
-            }}
-            className="mx-auto mt-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-brown/70 underline underline-offset-4 transition hover:text-espresso"
-          >
-            <ClipboardCopy className="h-3.5 w-3.5" /> {copied ? "Copied ✓" : "Copy Order Details"}
-          </button>
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-brown/60">
+            Both buttons open the chat with your order ready — just press send.
+          </p>
         </div>
       </div>
     </div>

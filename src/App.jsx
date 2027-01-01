@@ -3,11 +3,12 @@ import { DataProvider } from "./context/DataContext";
 import { CartProvider } from "./context/CartContext";
 import { UIProvider } from "./context/UIContext";
 import ScrollToTop from "./components/ScrollToTop";
+import SplashPage from "./pages/Splashpage";
 import SiteLayout from "./layouts/SiteLayout";
 import HomePage from "./pages/HomePage";
 import CollectionsPage from "./pages/CollectionsPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
-import CustomCandlePage from "./pages/CustomCandlePage";
+// import CustomCandlePage from "./pages/CustomCandlePage";
 import CartPage from "./pages/CartPage";
 import MyEnquiriesPage from "./pages/MyEnquiriesPage";
 import AboutPage from "./pages/AboutPage";
@@ -24,6 +25,7 @@ export default function App() {
     <DataProvider>
       <CartProvider>
         <UIProvider>
+          <SplashPage />
           <BrowserRouter>
             <ScrollToTop />
             <Routes>
@@ -32,7 +34,7 @@ export default function App() {
                 <Route index element={<HomePage />} />
                 <Route path="collections" element={<CollectionsPage />} />
                 <Route path="product/:id" element={<ProductDetailsPage />} />
-                <Route path="custom-candle" element={<CustomCandlePage />} />
+                {/* <Route path="custom-candle" element={<CustomCandlePage />} /> */}
                 <Route path="cart" element={<CartPage />} />
                 <Route path="my-enquiries" element={<MyEnquiriesPage />} />
                 <Route path="about" element={<AboutPage />} />

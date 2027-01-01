@@ -73,7 +73,7 @@ export default function MyEnquiriesPage() {
             action={
               <>
                 <EmptyStateAction to="/collections">Explore Collections</EmptyStateAction>
-                <EmptyStateAction to="/custom-candle">Customize a Candle</EmptyStateAction>
+                {/* <EmptyStateAction to="/custom-candle">Customize a Candle</EmptyStateAction> */}
               </>
             }
           />

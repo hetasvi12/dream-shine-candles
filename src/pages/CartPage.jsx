@@ -15,7 +15,7 @@ import PlaceOrderModal from "../components/PlaceOrderModal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import EmptyState, { EmptyStateAction } from "../components/EmptyState";
 import WhatsAppGlyph from "../components/WhatsAppGlyph";
-import { useMessaging, buildOrderMessage, copyToClipboard } from "../utils/messaging";
+import { useMessaging, buildOrderMessage } from "../utils/messaging";
 import { useConfig } from "../context/useConfig";
 import { itemCountLabel } from "../utils/format";
 
@@ -27,7 +27,7 @@ export default function CartPage() {
   );
   const { cart, increment, decrement, removeItem, clearCart } = useCart();
   const { business } = useConfig();
-  const { whatsappConfigured, openInstagramDm } = useMessaging();
+  const { whatsappConfigured } = useMessaging();
   const [orderOpen, setOrderOpen] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const itemCount = cart.reduce((s, it) => s + it.quantity, 0);
@@ -43,13 +43,16 @@ export default function CartPage() {
     window.open(`https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
-  const directInstagramCopy = async () => {
-    try {
-      await copyToClipboard(buildOrderMessage(cart, {}));
-    } catch {
-      /* ignore */
-    }
-    openInstagramDm();
+  // Opens our Instagram chat with the order filled in (like WhatsApp) — no copying.
+  // Instagram doesn't officially support pre-filled text, so on some phones
+  // the message box may open empty.
+  const directInstagram = () => {
+    const message = buildOrderMessage(cart, {});
+    const username = (business.instagramUsername || "").replace(/^@/, "");
+    const dmUrl = username
+      ? `https://ig.me/m/${username}?text=${encodeURIComponent(message)}`
+      : business.instagramUrl;
+    window.open(dmUrl, "_blank", "noopener,noreferrer");
   };
 
   if (cart.length === 0) {
@@ -61,7 +64,7 @@ export default function CartPage() {
           action={
             <>
               <EmptyStateAction to="/collections">Continue Exploring</EmptyStateAction>
-              <EmptyStateAction to="/custom-candle">Customize Your Candle</EmptyStateAction>
+              {/* <EmptyStateAction to="/custom-candle">Customize Your Candle</EmptyStateAction> */}
             </>
           }
         />
@@ -157,15 +160,15 @@ export default function CartPage() {
             conversation on WhatsApp or Instagram to confirm availability, pricing, delivery and
             payment — nothing is charged on this website.
           </p>
-          <button onClick={() => setOrderOpen(true)} className="btn-caramel mt-6 w-full">
+          {/* <button onClick={() => setOrderOpen(true)} className="btn-caramel mt-6 w-full">
             <Zap className="h-4 w-4" /> Place Order
-          </button>
+          </button> */}
           <div className="mt-3 grid grid-cols-1 gap-2.5">
             <button onClick={directWhatsApp} className="btn-outline w-full">
               <WhatsAppGlyph className="h-4 w-4" /> Send via WhatsApp
             </button>
-            <button onClick={directInstagramCopy} className="btn-outline w-full">
-              <Instagram className="h-4 w-4" /> Copy for Instagram
+            <button onClick={directInstagram} className="btn-outline w-full">
+              <Instagram className="h-4 w-4" /> Send via Instagram
             </button>
           </div>
           <Link to="/collections" className="mt-6 flex items-center justify-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-caramel-dark transition hover:text-espresso">

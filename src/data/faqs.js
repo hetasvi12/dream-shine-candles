@@ -13,7 +13,7 @@ export const defaultFaqs = [
   },
   {
     q: "Can I customise a candle with a name or message?",
-    a: "Yes! That's our favourite thing to make. Use the Custom Candle page to choose the type, fragrance, colour, size, occasion and message — you can even attach a reference image in your chat.",
+    a: "Yes! That's our favourite thing to make. Use the Custom Candle page to choose the type, fragrance, colour, occasion and message — you can even attach a reference image in your chat.",
   },
   {
     q: "Do you take bulk orders and return gifts?",
